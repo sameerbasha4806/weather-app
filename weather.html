@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./weather.css">
+</head>
+<body class="sunny">
+
+  <div class="particle-field" aria-hidden="true">
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+  </div>
+
+  <div class="app-shell">
+
+    <header class="app-header">
+      <div class="app-logo"><span>🌤</span> Weather</div>
+    </header>
+
+    <div class="search-card">
+      <span class="search-icon">🔍</span>
+      <input type="text" name="weather" id="input" placeholder="Enter city...">
+      <button onclick="showweather()">Search</button>
+    </div>
+
+    <div id="container"></div>
+
+  </div>
+
+  <script src="./weather.js"></script>
+</body>
+</html>

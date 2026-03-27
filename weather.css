@@ -1,0 +1,428 @@
+/* ─── Fonts ─────────────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/* ─── Reset ─────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ─── Tokens ────────────────────────────────────────────────────────────── */
+:root {
+  --font:          'Poppins', sans-serif;
+  --r-sm:          14px;
+  --r-md:          20px;
+  --r-lg:          28px;
+  --s1: 8px;  --s2: 16px;  --s3: 24px;  --s4: 32px;  --s5: 48px;
+  --glass:         rgba(255,255,255,0.08);
+  --glass-border:  rgba(255,255,255,0.16);
+  --t-hi:          rgba(255,255,255,0.95);
+  --t-mid:         rgba(255,255,255,0.55);
+  --t-lo:          rgba(255,255,255,0.32);
+  --ease:          0.36s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   BODY / BACKGROUND
+══════════════════════════════════════════════════════════════════════════ */
+body {
+  min-height: 100vh;
+  font-family: var(--font);
+  color: var(--t-hi);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--s3) var(--s2);
+  overflow-x: hidden;
+  position: relative;
+
+  /* default = sunny */
+  background: #160800;
+  transition: background 1.4s ease;
+}
+
+/* animated orbs */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse 75% 55% at 15% 10%, var(--o1,#ff8c0060) 0%, transparent 58%),
+    radial-gradient(ellipse 65% 65% at 85% 85%, var(--o2,#ffcc0045) 0%, transparent 58%),
+    radial-gradient(ellipse 55% 45% at 55% 28%, var(--o3,#ff5f2055) 0%, transparent 50%);
+  animation: orbDrift 16s ease-in-out infinite alternate;
+}
+
+/* grain */
+body::after {
+  content: '';
+  position: fixed; inset: 0; z-index: 1;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+@keyframes orbDrift {
+  0%   { transform: scale(1)    rotate(0deg); }
+  50%  { transform: scale(1.09) rotate(3deg); }
+  100% { transform: scale(1)    rotate(-2deg); }
+}
+
+/* ── Condition themes ────────────────────────────────────────────────────── */
+body.sunny  { background:#160800; --o1:#ff8c0060; --o2:#ffcc0045; --o3:#ff5f2055; }
+body.rainy  { background:#060d1e; --o1:#1a3a6858; --o2:#2d1a5848; --o3:#0a2a4838; }
+body.cloudy { background:#0a0e17; --o1:#28384e48; --o2:#38485e38; --o3:#1c2b3e28; }
+body.night  { background:#03020e; --o1:#1e009038; --o2:#55009a28; --o3:#002fff22; }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   PARTICLES
+══════════════════════════════════════════════════════════════════════════ */
+.particle-field { position:fixed; inset:0; z-index:1; pointer-events:none; overflow:hidden; }
+.particle       { position:absolute; border-radius:50%; opacity:0; animation:rise linear infinite; }
+
+.particle:nth-child(1){ width:3px;height:3px;left:10%;background:rgba(255,210,100,.65);animation-duration:20s;animation-delay:0s; }
+.particle:nth-child(2){ width:2px;height:2px;left:25%;background:rgba(255,255,255,.50);animation-duration:26s;animation-delay:-5s; }
+.particle:nth-child(3){ width:4px;height:4px;left:45%;background:rgba(190,150,255,.50);animation-duration:18s;animation-delay:-9s; }
+.particle:nth-child(4){ width:2px;height:2px;left:63%;background:rgba(255,210,100,.45);animation-duration:22s;animation-delay:-3s; }
+.particle:nth-child(5){ width:3px;height:3px;left:80%;background:rgba(255,255,255,.40);animation-duration:28s;animation-delay:-12s; }
+.particle:nth-child(6){ width:2px;height:2px;left:92%;background:rgba(130,190,255,.55);animation-duration:21s;animation-delay:-7s; }
+
+@keyframes rise {
+  0%   { transform:translateY(110vh) scale(0);  opacity:0; }
+  8%   { opacity:1; }
+  92%  { opacity:.55; }
+  100% { transform:translateY(-8vh)  scale(1.6); opacity:0; }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   SHELL
+══════════════════════════════════════════════════════════════════════════ */
+.app-shell {
+  position: relative; z-index: 2;
+  width: 100%; max-width: 460px;
+  display: flex; flex-direction: column; gap: var(--s3);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   HEADER / LOGO
+══════════════════════════════════════════════════════════════════════════ */
+.app-header { text-align:center; }
+
+.app-logo {
+  font-size: clamp(1rem,2.8vw,1.2rem);
+  font-weight: 800;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--t-mid);
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.app-logo span { font-size:1.35em; }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   SEARCH CARD
+══════════════════════════════════════════════════════════════════════════ */
+.search-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-lg);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  box-shadow:
+    0 8px 32px rgba(0,0,0,.20),
+    inset 0 1px 0 rgba(255,255,255,.13),
+    0 0 0 .5px rgba(255,255,255,.06);
+  padding: var(--s2) var(--s3);
+  display: flex; align-items: center; gap: var(--s2);
+  transition: box-shadow var(--ease), transform var(--ease);
+}
+
+.search-card:focus-within {
+  transform: translateY(-2px);
+  box-shadow:
+    0 14px 50px rgba(0,0,0,.28),
+    inset 0 1px 0 rgba(255,255,255,.20),
+    0 0 0 1.5px rgba(255,255,255,.18),
+    0 0 40px rgba(255,195,80,.09);
+}
+
+.search-icon {
+  font-size: 1.05rem; opacity: .45; flex-shrink: 0;
+  transition: opacity var(--ease);
+}
+.search-card:focus-within .search-icon { opacity:.90; }
+
+/* ── input ── */
+#input {
+  flex: 1;
+  background: transparent;
+  border: none; outline: none;
+  font-family: var(--font);
+  font-size: clamp(.95rem,2.4vw,1.05rem);
+  font-weight: 600;
+  color: var(--t-hi);
+  letter-spacing: .02em;
+  caret-color: rgba(255,200,90,.9);
+}
+#input::placeholder { color:var(--t-lo); font-weight:400; }
+
+/* ── button ── */
+button {
+  flex-shrink: 0;
+  cursor: pointer;
+  border: none;
+  font-family: var(--font);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: rgba(12,6,0,.88);
+  background: linear-gradient(135deg,#ffd060 0%,#ff9830 55%,#ff6040 100%);
+  padding: 10px 22px;
+  border-radius: var(--r-sm);
+  box-shadow:
+    0 4px 18px rgba(255,145,50,.38),
+    inset 0 1px 0 rgba(255,255,255,.28);
+  position: relative; overflow: hidden;
+  transition: transform var(--ease), box-shadow var(--ease), filter var(--ease);
+}
+button::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg,rgba(255,255,255,.22) 0%,transparent 55%);
+  pointer-events: none;
+}
+button:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 8px 30px rgba(255,145,50,.58), inset 0 1px 0 rgba(255,255,255,.32);
+  filter: brightness(1.07);
+}
+button:active { transform:scale(.97); box-shadow:0 2px 8px rgba(255,145,50,.28); }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   RESULT CONTAINER
+══════════════════════════════════════════════════════════════════════════ */
+#container { display:flex; flex-direction:column; gap:var(--s2); }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   WEATHER CARD  (injected by JS as <div class="weather-card">…</div>)
+══════════════════════════════════════════════════════════════════════════ */
+.weather-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-lg);
+  backdrop-filter: blur(36px) saturate(200%);
+  -webkit-backdrop-filter: blur(36px) saturate(200%);
+  box-shadow:
+    0 20px 70px rgba(0,0,0,.22),
+    inset 0 1px 0 rgba(255,255,255,.15),
+    0 0 0 .5px rgba(255,255,255,.07);
+  padding: var(--s4) var(--s4) var(--s3);
+  text-align: center;
+  position: relative; overflow: hidden;
+  animation: cardIn .65s cubic-bezier(.22,1,.36,1) both;
+  transition: transform var(--ease), box-shadow var(--ease);
+}
+
+/* top sheen */
+.weather-card::before {
+  content: '';
+  position: absolute; top:-55%; left:-15%; width:130%; height:95%;
+  background: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.07) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.weather-card:hover {
+  transform: translateY(-5px) scale(1.006);
+  box-shadow:
+    0 30px 90px rgba(0,0,0,.30),
+    inset 0 1px 0 rgba(255,255,255,.22),
+    0 0 70px rgba(255,195,80,.07);
+}
+
+@keyframes cardIn {
+  from { opacity:0; transform:translateY(28px) scale(.96); }
+  to   { opacity:1; transform:translateY(0)    scale(1); }
+}
+
+/* ── weather icon ── */
+.weather-icon {
+  font-size: clamp(3.8rem,13vw,5.5rem);
+  line-height: 1;
+  display: block;
+  margin-bottom: var(--s2);
+  filter: drop-shadow(0 0 28px rgba(255,200,90,.45));
+  animation: float 4.5s ease-in-out infinite;
+}
+@keyframes float {
+  0%,100% { transform:translateY(0); }
+  50%      { transform:translateY(-11px); }
+}
+
+/* ── temperature ── */
+.temp-value {
+  font-size: clamp(4.5rem,17vw,7.5rem);
+  font-weight: 800;
+  line-height: .92;
+  letter-spacing: -.04em;
+  background: linear-gradient(155deg,#fff 28%,rgba(255,200,90,.82) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 4px;
+}
+.temp-unit {
+  font-size: .42em; font-weight:600;
+  vertical-align: super; opacity:.55; letter-spacing:0;
+}
+
+/* ── city ── */
+.city-name {
+  font-size: clamp(1.1rem,4vw,1.55rem);
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--t-hi);
+  margin-bottom: var(--s1);
+}
+
+/* ── condition ── */
+.condition-label {
+  font-size: clamp(.75rem,2.2vw,.88rem);
+  font-weight: 400;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--t-mid);
+  margin-bottom: var(--s3);
+}
+
+/* ── divider ── */
+.card-divider {
+  height: 1px;
+  background: linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent);
+  margin: var(--s2) 0;
+}
+
+/* ── stat pills ── */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: var(--s2);
+  margin-top: var(--s1);
+}
+
+.stat-pill {
+  background: rgba(255,255,255,.055);
+  border: 1px solid rgba(255,255,255,.10);
+  border-radius: var(--r-md);
+  padding: var(--s2) var(--s1);
+  display: flex; flex-direction:column; align-items:center; gap:5px;
+  transition: background var(--ease), transform var(--ease), box-shadow var(--ease);
+}
+.stat-pill:hover {
+  background: rgba(255,255,255,.10);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(0,0,0,.18);
+}
+.stat-icon  { font-size:1.1rem; opacity:.82; }
+.stat-value {
+  font-size: clamp(.82rem,2.4vw,.98rem);
+  font-weight: 700; color: var(--t-hi); letter-spacing:.01em;
+}
+.stat-label {
+  font-size: .65rem; font-weight:400;
+  color: var(--t-lo); letter-spacing:.10em; text-transform:uppercase;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   INFO BAR
+══════════════════════════════════════════════════════════════════════════ */
+.info-bar {
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: var(--r-md);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  padding: var(--s2) var(--s3);
+  display: flex; justify-content:space-between; align-items:center;
+  animation: cardIn .65s .14s cubic-bezier(.22,1,.36,1) both;
+  transition: transform var(--ease), box-shadow var(--ease);
+}
+.info-bar:hover { transform:translateY(-2px); box-shadow:0 10px 36px rgba(0,0,0,.20); }
+
+.info-item { display:flex; flex-direction:column; align-items:center; gap:4px; }
+.info-item-label { font-size:.62rem; letter-spacing:.13em; text-transform:uppercase; color:var(--t-lo); }
+.info-item-value { font-size:.9rem; font-weight:700; color:var(--t-hi); }
+.info-sep   { width:1px; height:30px; background:rgba(255,255,255,.11); }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   FALLBACK: plain <h3> inside #container (original JS output)
+══════════════════════════════════════════════════════════════════════════ */
+#container h3 {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-lg);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  box-shadow: 0 16px 60px rgba(0,0,0,.20), inset 0 1px 0 rgba(255,255,255,.14);
+  padding: var(--s4) var(--s3);
+  text-align: center;
+  font-size: clamp(1.5rem,6vw,2.8rem);
+  font-weight: 800;
+  letter-spacing: -.02em;
+  background-image: linear-gradient(155deg,#fff 30%,rgba(255,200,90,.80) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: cardIn .65s cubic-bezier(.22,1,.36,1) both;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   LOADING
+══════════════════════════════════════════════════════════════════════════ */
+.loading-wrap {
+  display:flex; flex-direction:column; align-items:center;
+  gap:var(--s2); padding:var(--s5);
+}
+.loading-ring {
+  width:42px; height:42px;
+  border:3px solid rgba(255,255,255,.10);
+  border-top-color:rgba(255,200,80,.85);
+  border-radius:50%;
+  animation: spin .85s linear infinite;
+}
+@keyframes spin { to { transform:rotate(360deg); } }
+.loading-text {
+  font-size:.8rem; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--t-lo);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   ERROR
+══════════════════════════════════════════════════════════════════════════ */
+.error-card {
+  background: rgba(255,55,55,.09);
+  border: 1px solid rgba(255,80,80,.20);
+  border-radius: var(--r-md);
+  padding: var(--s3); text-align:center;
+  animation: cardIn .4s ease both;
+}
+.error-icon { font-size:1.9rem; margin-bottom:var(--s1); }
+.error-text { font-size:.88rem; color:rgba(255,155,155,.92); letter-spacing:.02em; }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════════════════════════════════════ */
+@media (max-width:400px) {
+  .app-shell   { gap:var(--s2); }
+  .search-card { padding:var(--s2); }
+  .weather-card{ padding:var(--s3) var(--s2) var(--s2); }
+  .stats-row   { gap:var(--s1); }
+  .stat-pill   { padding:var(--s1); }
+  button       { padding:10px 14px; font-size:.70rem; }
+}
+@media (min-width:640px) {
+  .app-shell { max-width:520px; }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   SCROLLBAR
+══════════════════════════════════════════════════════════════════════════ */
+::-webkit-scrollbar       { width:4px; }
+::-webkit-scrollbar-track { background:transparent; }
+::-webkit-scrollbar-thumb { background:rgba(255,255,255,.14); border-radius:4px; }
